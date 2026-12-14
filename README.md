@@ -4,6 +4,8 @@
 
 示範投手：鄧愷威（Kai-Wei Teng），2026 vs 2025；另附 Tarik Skubal、Paul Skenes、山本由伸。
 
+**線上檢視：** https://claude.ai/artifact/HQ7AWSPMAv5JZfXytPXTGS#p678906-2026 （上方選單切換投手，頁尾有指標定義表）
+
 ## 快速開始
 
 ```bash
