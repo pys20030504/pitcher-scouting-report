@@ -6,6 +6,8 @@
 
 **線上檢視：** https://claude.ai/artifact/HQ7AWSPMAv5JZfXytPXTGS#p678906-2026 （上方選單切換投手，頁尾有指標定義表）
 
+**課堂簡報：** https://claude.ai/artifact/62zgErZHvWDWEsLLTdhNpV （方向鍵換頁，按 N 顯示講者備忘；逐字稿見 `第11章_投手球探報告_逐字稿.md`）
+
 ## 快速開始
 
 ```bash
