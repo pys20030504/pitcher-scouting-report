@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第11章 投手球探報告：鄧愷威 2026 vs 2025</title>
+<meta name="claude:search" content="A 14-slide Traditional Chinese class presentation deck: a pitcher scouting report built from Statcast pitch-by-pitch data, covering pitch mix with confidence intervals, movement, platoon and count splits, location heatmaps, put-away pitch, season-to-season stability, data verification and limits. Step through with arrow keys; press N to show speaker notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ee; --bg2:#ebe5da; --card:#fffdf9; --ink:#1d2433; --muted:#566070; --line:#d6cdbf;
+  --accent:#a94712; --accent-soft:#f3dfd1; --navy:#17213a; --navy-ink:#f1ece4; --navy-muted:#aab3c4;
+  --ok:#2f6f3e; --warn:#8a5a00;
+  --ST:#00b894; --FF:#257de0; --SI:#f47230; --CH:#008a17; --CU:#ee7fac; --SL:#f2a600;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#131926; --bg2:#1b2333; --card:#1f283a; --ink:#ece7df; --muted:#a6aebc; --line:#34405a;
+    --accent:#f29055; --accent-soft:#3a2a22; --navy:#0c111c; --ok:#7cc48b; --warn:#e2b04a;
+  }
+}
+[data-theme="dark"]{
+  --bg:#131926; --bg2:#1b2333; --card:#1f283a; --ink:#ece7df; --muted:#a6aebc; --line:#34405a;
+  --accent:#f29055; --accent-soft:#3a2a22; --navy:#0c111c; --ok:#7cc48b; --warn:#e2b04a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0b0e14;overflow:hidden}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink)}
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center center}
+.slide{position:absolute;inset:0;padding:72px 96px 88px;background:var(--bg);display:none;flex-direction:column;overflow:hidden}
+.slide.active{display:flex}
+.slide.alt{background:var(--bg2)}
+.slide.dark{background:var(--navy);color:var(--navy-ink)}
+.kicker{font-size:20px;font-weight:700;letter-spacing:.12em;color:var(--accent);margin:0 0 10px}
+h2{font-size:48px;line-height:1.2;margin:0 0 36px;font-weight:900}
+h3{font-size:28px;margin:0 0 12px;font-weight:700}
+p,li{font-size:26px;line-height:1.55;margin:0}
+.muted{color:var(--muted)}
+.small{font-size:20px;line-height:1.5}
+.foot{position:absolute;left:96px;right:96px;bottom:32px;display:flex;justify-content:space-between;font-size:16px;color:var(--muted)}
+.dark .foot{color:var(--navy-muted)}
+.row{display:flex;gap:40px;flex:1;min-height:0}
+.col{flex:1;display:flex;flex-direction:column;gap:20px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.card.hl{border-color:var(--accent);box-shadow:inset 6px 0 0 var(--accent)}
+.photo-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.photo-card img{max-width:100%;max-height:100%;object-fit:contain;display:block;min-height:0}
+.photo-card figcaption{font-size:16px;color:#5a5a5a;margin-top:8px;text-align:center}
+.big{font-size:84px;font-weight:900;line-height:1;color:var(--accent)}
+.big small{font-size:32px;font-weight:700;color:var(--muted);margin-left:6px}
+.tag{display:inline-block;font-size:18px;font-weight:700;padding:3px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent);vertical-align:middle}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+ul.clean{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:14px}
+ul.clean li{padding-left:28px;position:relative}
+ul.clean li::before{content:"";position:absolute;left:4px;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+table{border-collapse:collapse;width:100%}
+th,td{font-size:22px;padding:9px 12px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-size:18px;color:var(--muted);font-weight:700;border-bottom:2px solid var(--ink)}
+td:first-child,th:first-child{text-align:left}
+td.dim{color:var(--muted)}
+code,.mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:20px}
+.code{background:var(--navy);color:var(--navy-ink);border-radius:12px;padding:16px 20px;font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:19px;line-height:1.5;white-space:pre-wrap}
+aside.notes{display:none}
+/* cover */
+.cover{justify-content:center}
+.cover h1{font-size:96px;font-weight:900;margin:0 0 20px;line-height:1.1}
+.cover .sub{font-size:32px;color:var(--navy-muted);margin:0 0 48px}
+.cover .kicker{color:#f29055}
+.pill-row{display:flex;gap:16px;flex-wrap:wrap}
+.pill{border:1px solid #3c4866;border-radius:999px;padding:10px 22px;font-size:22px;color:var(--navy-ink)}
+/* stacked bars */
+.sbar{display:flex;height:56px;border-radius:6px;overflow:visible;gap:2px;margin-top:40px}
+.sbar div{position:relative;height:100%}
+.sbar div:first-child{border-radius:6px 0 0 6px}.sbar div:last-child{border-radius:0 6px 6px 0}
+.sbar span{position:absolute;bottom:100%;left:0;margin-bottom:6px;font-size:20px;font-weight:700;color:var(--ink);white-space:nowrap}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:20px;color:var(--ink)}
+/* CI bars */
+.ci{position:relative;height:44px;margin:6px 0 2px}
+.ci .axis{position:absolute;left:0;right:0;top:21px;height:2px;background:var(--line)}
+.ci .rng{position:absolute;top:16px;height:12px;border-radius:6px;opacity:.85}
+.ci .pt{position:absolute;top:9px;width:26px;height:26px;border-radius:50%;margin-left:-13px;border:3px solid var(--card)}
+.ticks{display:flex;justify-content:space-between;font-size:16px;color:var(--muted)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.limits p.small{font-size:24px}
+.num{font-size:34px;font-weight:900;color:var(--accent);margin-right:10px}
+/* ui */
+#ui{position:fixed;right:14px;top:12px;background:#151b26d9;padding:6px 8px;border-radius:12px;display:flex;gap:8px;align-items:center;font:14px/1 system-ui,sans-serif;color:#cfd5df;z-index:5;opacity:.55}
+#ui:hover{opacity:1}
+#ui button{background:#222a38;color:#e8e8e8;border:1px solid #3a4558;border-radius:8px;padding:7px 11px;cursor:pointer;font:inherit}
+#notes{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:#10141cf2;color:#e9e6df;padding:16px 24px 52px;font-size:17px;line-height:1.7;display:none;z-index:4;border-top:2px solid #f29055}
+#notes.on{display:block}
+#notes b{color:#f29055}
+@media print{
+  html,body{overflow:visible;background:#fff}
+  #ui,#notes{display:none!important}
+  #stage{position:static;transform:none!important}
+  .slide{display:flex!important;position:relative;width:1600px;height:900px;page-break-after:always;break-after:page}
+  @page{size:1600px 900px;margin:0}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="封面">
+  <p class="kicker">第11章 課堂報告｜Statcast 球種與對戰分析（進階）</p>
+  <h1>鄧愷威 投手球探報告</h1>
+  <p class="sub">Kai-Wei Teng｜休士頓太空人｜右投｜2026 vs 2025 例行賽</p>
+  <div class="pill-row">
+    <span class="pill">球種分布</span><span class="pill">左右打 × 球數配球</span><span class="pill">決勝球</span><span class="pill">跨季穩定性</span><span class="pill">Savant 查證</span>
+  </div>
+  <div class="foot"><span>報告人：〔姓名〕</span><span>資料：Baseball Savant / MLB Statcast，僅供個人、非商業研究使用</span></div>
+  <aside class="notes">大家好，我是今天的報告人。這次第11章的作業是做一份投手球探報告，題目是用 Statcast 的逐球資料分析球種和對戰。我選的投手是太空人的右投鄧愷威，主賽季是 2026，拿 2025 來比較。等一下會先講研究問題和方法，再看他投什麼球、什麼時候投、哪一顆最會讓打者揮空，最後講查證、限制，還有怎麼一鍵換成別的投手。</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="研究問題與情境">
+  <p class="kicker">01　研究問題</p>
+  <h2>下週要對上他：教練團要一份能快速讀懂的報告</h2>
+  <div class="row">
+    <div class="col" style="flex:1.25">
+      <div class="card hl">
+        <h3>主問題</h3>
+        <ul class="clean">
+          <li>他投哪些球？各球種的<b>使用比例、球速、轉速、揮空率</b></li>
+          <li>在<b>不同球數</b>、面對<b>左打 / 右打</b>時，配球怎麼變？</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>子問題</h3>
+        <ul class="clean">
+          <li>哪一顆是他的<b>決勝球</b>？</li>
+          <li>這個答案在 2025 → 2026 兩季之間<b>穩不穩定</b>？</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col" style="flex:.75">
+      <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px">
+        <p class="small muted">情境</p>
+        <p style="font-size:34px;font-weight:700;line-height:1.4">球探部門<br>下週要對上這位投手</p>
+        <p class="small muted">使用者：分析師、教練團</p>
+        <p class="small muted">交付：2–4 頁 HTML / PDF 報告，換投手不改程式</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">先講研究問題。情境是這樣：假設我們是球探部門，下週要對上鄧愷威，教練團需要一份很快就能讀懂的報告。所以主問題有兩層：第一，他投哪些球、各佔多少、球速轉速多少、能不能讓打者揮空；第二，在不同球數、面對左打或右打時，他的配球怎麼變。子問題則是：哪一顆是他的決勝球？還有，這個答案在 2025 和 2026 兩季之間穩不穩定？</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide alt" data-title="資料與方法">
+  <p class="kicker">02　資料與方法</p>
+  <h2>逐球資料、只看例行賽，每個比率都附信賴區間</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card" style="flex:1">
+        <h3>資料</h3>
+        <ul class="clean">
+          <li>Baseball Savant Statcast 逐球資料</li>
+          <li><code>pybaseball</code> 擷取，存本機快取，重跑不連網</li>
+          <li>只取例行賽（<code>game_type == "R"</code>）</li>
+        </ul>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card hl" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:22px">
+        <div><div class="big">1,266<small>球</small></div><p class="small muted" style="margin-top:8px">2026 主賽季｜對左打 711、對右打 555</p></div>
+        <div><div class="big" style="font-size:60px">573<small>球</small></div><p class="small muted" style="margin-top:8px">2025 比較季</p></div>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="flex:1">
+        <h3>統計</h3>
+        <ul class="clean">
+          <li>比率：Wilson 95% CI</li>
+          <li>樣本不足標 †，不下結論<br><span class="small muted">球數 &lt; 20｜揮棒 &lt; 25<br>兩好球 &lt; 20｜打席 &lt; 20</span></li>
+          <li>熱區圖少於 30 球改畫散點<br><span class="small muted">只是改畫法，不標 †</span></li>
+          <li>跨季：兩比例檢定 / Fisher、Welch t</li>
+          <li>多重比較：BH 校正（FDR 10%）</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">資料來自 Baseball Savant 的 Statcast 逐球資料，用 pybaseball 抓下來存成快取，只取例行賽。樣本是 2026 年 1,266 球，對左打 711、對右打 555；2025 年 573 球。每個比率都附 95% 信賴區間，樣本太少的格子打劍號、不下結論，門檻是球數、兩好球、打席少於 20，揮棒少於 25；熱區圖少於 30 球改畫散點。跨季比較做檢定，再用 BH 校正處理多重比較。</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="球種總覽">
+  <p class="kicker">03　球種總覽</p>
+  <h2>六種球，以橫掃球為核心</h2>
+  <div class="row">
+    <figure class="photo-card" style="flex:.9;margin:0">
+      <img src="scouting/reports/figures/usage_ci.png" alt="各球種使用比例與 95% 信賴區間，2026 實心點、2025 空心點">
+      <figcaption>使用比例與 95% CI｜實心 = 2026、空心 = 2025</figcaption>
+    </figure>
+    <div class="col" style="flex:1.1;justify-content:center">
+      <table>
+        <tr><th>2026 球種</th><th>球數</th><th>使用%</th><th>球速 mph</th><th>轉速 rpm</th><th>Whiff%</th></tr>
+        <tr><td><span class="dot" style="background:var(--ST)"></span>橫掃 ST</td><td>448</td><td><b>35.4</b></td><td>84.2</td><td>2732</td><td>31</td></tr>
+        <tr><td><span class="dot" style="background:var(--FF)"></span>四縫線 FF</td><td>345</td><td>27.3</td><td>93.3</td><td>2471</td><td>18</td></tr>
+        <tr><td><span class="dot" style="background:var(--SI)"></span>伸卡 SI</td><td>211</td><td>16.7</td><td>93.2</td><td>2408</td><td>18</td></tr>
+        <tr><td><span class="dot" style="background:var(--CH)"></span>變速 CH</td><td>125</td><td>9.9</td><td>87.0</td><td>1642</td><td>26</td></tr>
+        <tr><td><span class="dot" style="background:var(--CU)"></span>曲球 CU</td><td>116</td><td>9.2</td><td>82.4</td><td>2622</td><td><b>40</b></td></tr>
+        <tr class="dim"><td class="dim"><span class="dot" style="background:var(--SL)"></span>滑球 SL</td><td class="dim">21</td><td class="dim">1.7</td><td class="dim">85.5</td><td class="dim">2677</td><td class="dim">67 †</td></tr>
+      </table>
+      <p class="small muted">† 樣本不足：SL 只有 9 次揮棒，不下結論。揮空率最高的可信數字是 CU 40%、ST 31%。</p>
+    </div>
+  </div>
+  <aside class="notes">先看他有哪些球。2026 年他投六種球，最多是橫掃球 35%，再來四縫線 27%、伸卡 17%，變速球和曲球各一成左右，滑球只有 21 球。左圖實心點是 2026、空心點是 2025，線段是信賴區間，越長越不確定。四縫線和伸卡都在 93 英里左右；揮空率最高是曲球 40%、橫掃球 31%，滑球的 67% 樣本太少，不能當真。</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide alt" data-title="位移分布">
+  <p class="kicker">04　位移分布</p>
+  <h2>橫掃球往旁邊跑，曲球往下又往旁邊</h2>
+  <div class="row">
+    <figure class="photo-card" style="flex:.85;margin:0">
+      <img src="scouting/reports/figures/movement.png" alt="2026 各球種水平與垂直位移散佈圖，捕手視角">
+      <figcaption>2026 球種位移（吋，捕手視角，正 = 捕手右方；IVB 不含重力）</figcaption>
+    </figure>
+    <div class="col" style="flex:1.15;justify-content:center">
+      <div class="card hl">
+        <h3><span class="dot" style="background:var(--ST)"></span>橫掃球 ST</h3>
+        <p>水平 <b>+15.0</b> 吋、垂直 <b>+0.9</b> 吋</p>
+        <p class="small muted">扣掉重力後，垂直方向幾乎沒有額外位移；大幅橫移，轉速 2732 rpm 六種球中最高</p>
+      </div>
+      <div class="card hl">
+        <h3><span class="dot" style="background:var(--CU)"></span>曲球 CU</h3>
+        <p>垂直 <b>−8.3</b> 吋、水平 <b>+16.4</b> 吋</p>
+        <p class="small muted">唯一一顆旋轉讓它比只受重力時掉得更多的球（IVB 為負）；橫移相近（16.4 vs 15.0 吋）</p>
+      </div>
+      <div class="card">
+        <p class="small">伸卡 SI 和變速 CH 位移幾乎重疊（水平 −15.9 / −14.6 吋）<br>差別主要在球速：<b>93.2 vs 87.0 mph</b></p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">這張是位移分布，捕手視角、單位是吋，要注意垂直位移已經扣掉重力。右邊這團綠色是橫掃球，水平跑了大約 15 吋，扣掉重力後垂直方向幾乎沒有額外位移。下面粉紅色是曲球，IVB 是負 8.3 吋，是唯一一顆旋轉讓它比只受重力時掉得更多的球，橫移 16.4 吋，和橫掃球相近。左邊的伸卡和變速球位移幾乎重疊，打者主要靠球速分辨，差了大約 6 英里。</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="左右打配球差異">
+  <p class="kicker">05　左右打配球</p>
+  <h2>對右打幾乎不投變速球</h2>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--ST)"></span>橫掃 ST</span>
+    <span><span class="dot" style="background:var(--FF)"></span>四縫線 FF</span>
+    <span><span class="dot" style="background:var(--SI)"></span>伸卡 SI</span>
+    <span><span class="dot" style="background:var(--CH)"></span>變速 CH</span>
+    <span><span class="dot" style="background:var(--CU)"></span>曲球 CU</span>
+    <span><span class="dot" style="background:var(--SL)"></span>滑球 SL</span>
+  </div>
+  <div style="display:grid;grid-template-columns:200px 1fr;gap:12px 28px;align-items:end;margin-top:20px">
+    <p style="padding-bottom:10px"><b>對左打</b><br><span class="small muted">n = 711</span></p>
+    <div class="sbar" role="img" aria-label="對左打使用比例：橫掃 29%、四縫線 31%、伸卡 9%、變速 17%、曲球 13%、滑球 2%">
+      <div style="flex:29;background:var(--ST)" title="橫掃 ST 29%"><span>ST 29%</span></div>
+      <div style="flex:31;background:var(--FF)" title="四縫線 FF 31%"><span>FF 31%</span></div>
+      <div style="flex:9;background:var(--SI)" title="伸卡 SI 9%"><span>SI 9%</span></div>
+      <div style="flex:17;background:var(--CH)" title="變速 CH 17%"><span>CH 17%</span></div>
+      <div style="flex:13;background:var(--CU)" title="曲球 CU 13%"><span>CU 13%</span></div>
+      <div style="flex:2;background:var(--SL)" title="滑球 SL 2%"></div>
+    </div>
+    <p style="padding-bottom:10px"><b>對右打</b><br><span class="small muted">n = 555</span></p>
+    <div class="sbar" role="img" aria-label="對右打使用比例：橫掃 44%、四縫線 23%、伸卡 27%、變速 1%、曲球 4%、滑球 2%">
+      <div style="flex:44;background:var(--ST)" title="橫掃 ST 44%"><span>ST 44%</span></div>
+      <div style="flex:23;background:var(--FF)" title="四縫線 FF 23%"><span>FF 23%</span></div>
+      <div style="flex:27;background:var(--SI)" title="伸卡 SI 27%"><span>SI 27%</span></div>
+      <div style="flex:1;background:var(--CH)" title="變速 CH 1%"></div>
+      <div style="flex:4;background:var(--CU)" title="曲球 CU 4%"></div>
+      <div style="flex:2;background:var(--SL)" title="滑球 SL 2%"></div>
+    </div>
+  </div>
+  <div class="grid3" style="margin-top:44px">
+    <div class="card"><p class="small muted">對左打</p><p>主力 <b>FF 31%</b> ＋ <b>ST 29%</b><br>再搭 <b>CH 17%</b></p></div>
+    <div class="card"><p class="small muted">對右打</p><p>主力 <b>ST 44%</b> ＋ <b>SI 27%</b><br>CH 只有 1%</p></div>
+    <div class="card hl"><p class="small muted">換個角度看</p><p>125 顆變速球中<br><b>120 顆</b>投給左打</p></div>
+  </div>
+  <aside class="notes">接著看他對左右打的差別，這是最明顯的一個發現。對左打，主力是四縫線 31% 和橫掃球 29%，還會搭配 17% 的變速球。對右打就完全不一樣：橫掃球拉到 44%，再加上 27% 的伸卡，變速球幾乎不投，只有 1%。換句話說，他全年 125 顆變速球裡有 120 顆是投給左打的。所以排打線時，左打要準備變速球，右打主要就是想辦法對付橫掃球。</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide alt" data-title="球數配球">
+  <p class="kicker">06　球數配球</p>
+  <h2>打者有利球數最常投橫掃球（39%）；兩好球對右打 54%</h2>
+  <div class="grid3">
+    <div class="card hl"><div class="big">39%</div><p style="margin-top:14px">打者有利球數投 <b>ST</b></p><p class="small muted">1-0、2-0、3-0、2-1、3-1｜n = 297</p></div>
+    <div class="card hl"><div class="big">54%</div><p style="margin-top:14px">兩好球對右打投 <b>ST</b></p><p class="small muted">0-2、1-2、2-2、3-2｜n = 177</p></div>
+    <div class="card hl"><div class="big">71%</div><p style="margin-top:14px">滿球數 3-2 投 <b>ST</b></p><p class="small muted">n = 52</p></div>
+  </div>
+  <div class="card" style="margin-top:28px;display:flex;gap:36px;align-items:center;border-style:dashed">
+    <div style="flex:0 0 auto;text-align:center">
+      <p class="small muted">樣本不足示範</p>
+      <p style="font-size:44px;font-weight:900;color:var(--muted)">3-0 †</p>
+    </div>
+    <div>
+      <p>3-0 時「四縫線 56%」看起來很高，但總共只有 <b>18 球</b>（門檻 20）</p>
+      <p class="small muted">報告自動標 † 並灰底，結論與建議都不引用這格</p>
+    </div>
+  </div>
+  <aside class="notes">球數方面挑三個數字。打者有利的球數，也就是 1-0、2-0、3-0、2-1、3-1，他有 39% 投橫掃球，所以這時候可以鎖定這顆球；不過這主要是對左打，對右打時橫掃球和伸卡球都是 38%，幾乎打平。兩好球對右打，橫掃球更拉到 54%。滿球數 3-2 時更有 71% 是橫掃球。不過下面這格要特別說明：3-0 時看起來四縫線佔 56%，但總共只有 18 球，低於 20 球的門檻，所以報告上打了劍號，這個數字我們不拿來下結論。</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="進壘熱區">
+  <p class="kicker">07　進壘熱區</p>
+  <h2>橫掃球偏低、往帶外延伸</h2>
+  <div class="row">
+    <figure class="photo-card" style="flex:1.55;margin:0">
+      <img src="scouting/reports/figures/heatmap.png" alt="主要球種對左打與對右打的進壘熱區，捕手視角">
+      <figcaption>捕手視角；顏色越深越常投到。上排對左打、下排對右打</figcaption>
+    </figure>
+    <div class="col" style="flex:.75;justify-content:center">
+      <div class="card"><h3><span class="dot" style="background:var(--ST)"></span>ST</h3><p class="small">左右打都集中在圖的右下方，並延伸到好球帶外</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--FF)"></span>FF</h3><p class="small">熱區位置比 ST 高</p></div>
+      <div class="card"><h3><span class="dot" style="background:var(--CU)"></span>CU</h3><p class="small">對左打集中在好球帶下緣附近與更低處；對右打 23 球，少於 30 球改畫散點（圖標「&lt;30 改畫散點」）</p></div>
+    </div>
+  </div>
+  <aside class="notes">這張是進壘熱區，也是捕手視角，顏色越深代表越常投到那裡。上排是對左打、下排是對右打。可以看到橫掃球不管對左右打，熱區都偏右下方，而且一路延伸到好球帶外面；四縫線的熱區位置比較高。曲球對左打集中在好球帶下緣附近，甚至更低。右下角這格是曲球對右打，只有 23 球，不到畫熱區需要的 30 球，所以程式改畫散點，提醒大家不要過度解讀。</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide alt" data-title="決勝球">
+  <p class="kicker">08　子問題一：決勝球</p>
+  <h2>曲球第一，但和橫掃球分不出高下</h2>
+  <div class="row">
+    <div class="col" style="flex:1.05">
+      <div class="card">
+        <p class="small muted">2026 兩好球 Put-away%（點 = 估計值，條 = 95% CI）</p>
+        <p style="margin-top:14px"><span class="dot" style="background:var(--CU)"></span><b>曲球 CU　29%</b> <span class="small muted">[18–44]　兩好球 41 球</span></p>
+        <div class="ci" role="img" aria-label="曲球 Put-away 29%，信賴區間 18 到 44"><div class="axis"></div><div class="rng" style="left:36%;width:52%;background:var(--CU)"></div><div class="pt" style="left:58.6%;background:var(--CU)"></div></div>
+        <p style="margin-top:8px"><span class="dot" style="background:var(--ST)"></span><b>橫掃 ST　24%</b> <span class="small muted">[18–31]　兩好球 163 球</span></p>
+        <div class="ci" role="img" aria-label="橫掃球 Put-away 24%，信賴區間 18 到 31"><div class="axis"></div><div class="rng" style="left:36%;width:26%;background:var(--ST)"></div><div class="pt" style="left:47.8%;background:var(--ST)"></div></div>
+        <div class="ticks"><span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span></div>
+      </div>
+      <div class="card hl"><p>差異 <b>p = 0.48</b> → 報告寫「無法明確區分」，<b>兩顆都要防</b></p></div>
+    </div>
+    <div class="col" style="flex:.95">
+      <figure class="photo-card" style="margin:0;flex:1">
+        <img src="scouting/reports/figures/putaway_2strike.png" alt="曲球兩好球落點，對左打 30 球、對右打 11 球，彩色點為揮空">
+        <figcaption>曲球兩好球落點：彩色 = 揮空（對右打 n=11 †）</figcaption>
+      </figure>
+      <div class="card"><p class="small">兩好球的 CU：<b>41%</b> 掉到好球帶下緣以下、<b>44%</b> 在外角，帶外追打率 <b>30%</b>（8/27）<br>→ 放掉低於膝蓋的曲球</p></div>
+    </div>
+  </div>
+  <aside class="notes">子問題一：決勝球是哪一顆？我們用兩好球時造成三振的比例，也就是 Put-away% 來排。第一名是曲球 29%，第二名橫掃球 24%。但曲球兩好球只投 41 球，信賴區間從 18% 到 44%，很寬，兩者比較的 p 值是 0.48，分不出高下。所以報告不硬選，兩顆都要防；曲球兩好球有四成掉到好球帶下緣以下，可以放掉低於膝蓋的曲球。</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="跨季穩定性">
+  <p class="kicker">09　子問題二：跨季穩定性</p>
+  <h2>看起來變很多，但決勝球的變化在統計上無法和隨機波動區分</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card hl" style="flex:1">
+        <h3>決勝球換人了？</h3>
+        <p>2025：<b>橫掃 ST</b>（Put-away 32%）<br>2026：<b>曲球 CU</b>（Put-away 29%）</p>
+        <p style="margin-top:18px">CU Put-away <b>12% → 29%</b></p>
+        <p class="small muted">p = 0.07，BH 校正 q = 0.13 → <b>隨機波動內</b><br>CU Whiff 21% → 40% 也是 q = 0.13，隨機波動內</p>
+        <p class="small" style="margin-top:14px">→ 兩季的第一、二名都分不出高下（2026 CU vs ST p = 0.48；2025 ST vs FF p = 0.12），「決勝球是哪一顆」本身就不穩定</p>
+      </div>
+    </div>
+    <div class="col">
+      <div class="card" style="flex:1">
+        <h3>統計顯著 ≠ 實務重要</h3>
+        <table>
+          <tr><th>指標</th><th>2025 → 2026</th><th>q</th></tr>
+          <tr><td>ST 球速</td><td>84.4 → 84.2</td><td>0.03 ●</td></tr>
+          <tr><td>CU 球速</td><td>83.0 → 82.4</td><td>0.02 ●</td></tr>
+          <tr><td>FF 轉速</td><td>2549 → 2471</td><td>&lt; 0.01 ●</td></tr>
+        </table>
+        <p class="small muted" style="margin-top:14px">跨季 24 項檢定中 11 項「超過隨機波動」，其中 8 項是球速、轉速；例如橫掃球只差 0.2 mph，實務上意義不大</p>
+      </div>
+    </div>
+  </div>
+  <aside class="notes">子問題二：跨季穩不穩定？2025 年決勝球是橫掃球，2026 年變成曲球，曲球 Put-away% 從 12% 跳到 29%，但 BH 校正後 q 是 0.13，統計上無法和隨機波動區分。而且兩季的第一、二名都分不出高下，2026 年 p 是 0.48、2025 年橫掃球對四縫線 p 是 0.12，所以決勝球本身就不穩定。24 項檢定有 11 項顯著，其中 8 項是球速、轉速，像橫掃球只差 0.2 英里，實務上意義不大。</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide alt" data-title="查證">
+  <p class="kicker">10　查證</p>
+  <h2>與 Savant 球員頁逐項吻合</h2>
+  <div class="row">
+    <div class="col" style="flex:1.1">
+      <div class="card">
+        <h3>兩層查證，兩季 11 個球種列</h3>
+        <ul class="clean">
+          <li>自動比對 Pitch Arsenal：球數、使用%、球速 <span class="tag">全部 ✓</span></li>
+          <li>人工比對球員頁：球數、使用%、球速、轉速、Whiff%、Put-away%、xwOBA <span class="tag">完全一致</span></li>
+          <li>對左右打使用% 也一致</li>
+        </ul>
+      </div>
+      <div class="code">tests/test_stats.py 回歸檢查
+ST 448 球、35.4%｜CU Whiff 40.0%、Put-away 29.3%</div>
+    </div>
+    <div class="col" style="flex:.9">
+      <div class="card hl"><h3>關鍵 1：Whiff 要含 foul_tip</h3><p class="small">擦棒被捕算揮空，定義才和 Savant 對得上</p></div>
+      <div class="card hl"><h3>關鍵 2：濾掉春訓</h3><p class="small"><code>statcast_pitcher</code> 會把春訓一起抓回來，只留 <code>game_type == "R"</code></p></div>
+    </div>
+  </div>
+  <aside class="notes">數字對不對？我做了兩層查證。第一層是程式自動拿各球種的球數、使用比例、球速跟 Savant 公開值比，全部打勾。第二層是打開 Savant 球員頁逐項比對，連轉速、揮空率、Put-away%、xwOBA 都一致。中間卡住的兩個關鍵：揮空要包含擦棒被捕，也就是 foul tip；還有春訓資料會一起被抓回來，一定要濾掉。</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="對戰建議">
+  <p class="kicker">11　對戰建議</p>
+  <h2>給教練團的五點</h2>
+  <div style="display:flex;flex-direction:column;gap:16px">
+    <div class="card" style="display:flex;align-items:center"><span class="num">1</span><p><b>第一球</b>：30% 是 FF，進帶率 50%（n=332）→ 沒有明顯傾向，照自己的計畫</p></div>
+    <div class="card" style="display:flex;align-items:center"><span class="num">2</span><p><b>左右打</b>：左打準備 FF 31%、ST 29% 和 CH；右打主要對付 ST 44%、SI 27%</p></div>
+    <div class="card" style="display:flex;align-items:center"><span class="num">3</span><p><b>打者有利球數</b>：39% 投 ST（n=297）→ 可以鎖定橫掃球</p></div>
+    <div class="card" style="display:flex;align-items:center"><span class="num">4</span><p><b>兩好球</b>：放掉低於膝蓋的 CU，但 ST 一樣要防</p></div>
+    <div class="card hl" style="display:flex;align-items:center"><span class="num">5</span><p><b>攻擊目標</b>：CH 被打 xwOBA 最高（.407，30 打席），最值得出棒</p></div>
+  </div>
+  <aside class="notes">把前面這些整理成給教練團的五點建議。第一球三成是四縫線、大約一半進好球帶，沒有明顯傾向，照自己的計畫打就好。左打要準備四縫線、橫掃球和變速球，右打主要對付橫掃球和伸卡。打者有利球數可以鎖定橫掃球。兩好球放掉低於膝蓋的曲球，但橫掃球也要防。最後，變速球被打 xwOBA 最高，是 .407，30 打席，是最值得出棒的一顆。</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide alt" data-title="這份報告不能告訴你什麼">
+  <p class="kicker">12　限制</p>
+  <h2>這份報告不能告訴你什麼</h2>
+  <div class="grid3 limits" style="grid-auto-rows:1fr;flex:1">
+    <div class="card"><h3>不是預測</h3><p class="small">只描述過去；對手、捕手、傷勢、新球種都會改變配球</p></div>
+    <div class="card"><h3>不是針對我們</h3><p class="small">面對全聯盟打者，沒做對手強度調整</p></div>
+    <div class="card"><h3>† 格子沒有結論</h3><p class="small">差幾球比例就大變，是雜訊不是傾向</p></div>
+    <div class="card"><h3>球種標籤會混淆</h3><p class="small">演算法分類；跨季差異可能來自重新分類</p></div>
+    <div class="card hl"><h3>顯著 ≠ 重要</h3><p class="small">「隨機波動內」也不代表兩季一樣，只是資料不足以區分</p></div>
+    <div class="card"><h3>還沒涵蓋</h3><p class="small">壘上有人、疲勞、比分局數、捕手習慣、投球節奏</p></div>
+  </div>
+  <aside class="notes">最後也要誠實說這份報告不能告訴你什麼。它只是描述過去，不保證下週會照這樣投；資料是面對全聯盟打者，不是針對我們的打線。打劍號的格子是雜訊，不是傾向。球種標籤是演算法分的，相近的球可能混在一起。統計顯著也不代表值得改變策略。另外像壘上有人、疲勞、捕手習慣這些情境，這版都還沒有涵蓋。</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide" data-title="一鍵換投手與結語">
+  <p class="kicker">13　一鍵換投手</p>
+  <h2>同一支程式，換人只改參數</h2>
+  <div class="row">
+    <div class="col" style="flex:.95">
+      <div class="card">
+        <p class="small muted">對 Claude 說（Skill 觸發）</p>
+        <p style="font-weight:700">「幫我做 Tarik Skubal 的球探報告」</p>
+      </div>
+      <div class="code">python scout.py --pitcher "Kai-Wei Teng" \
+  --season 2026 --compare 2025 --name 鄧愷威</div>
+      <div class="card">
+        <p class="small"><b>AI 負責</b>：PRD 草稿、scout.py、測試、包成 Skill<br><b>人負責</b>：定問題與門檻、Savant 查證、判讀結論<br><span class="muted">〔待確認：請報告人依實際分工修改〕</span></p>
+      </div>
+      <div class="card hl">
+        <p class="small"><b>結語</b>：鄧愷威以橫掃球為核心；決勝球在 CU 與 ST 之間，兩顆都要防</p>
+      </div>
+    </div>
+    <figure class="photo-card" style="flex:1.05;margin:0">
+      <img src="slides_assets/skubal_p1.png" alt="Tarik Skubal 2026 球探報告第一頁截圖">
+      <figcaption>Skubal 示範（2,356 球）：決勝球 CH 兩季相同，但和四縫線分不出高下（p=0.48）</figcaption>
+    </figure>
+  </div>
+  <aside class="notes">最後是進階重點：一鍵換投手。整個流程包成 Claude 的 Skill，只要說「幫我做 Tarik Skubal 的球探報告」，它就換參數執行同一支 scout.py，產出同一個版型，右邊就是 Skubal 的示範。AI 負責寫規格草稿、程式、測試和 Skill；定問題、設門檻、查證和解讀結論還是靠人〔待確認：請報告人依實際分工修改〕。以上是我的報告，謝謝大家。</aside>
+</section>
+
+</div>
+
+<div id="notes"></div>
+<div id="ui"><button id="prev" aria-label="上一張">‹</button><span id="count"></span><button id="next" aria-label="下一張">›</button><button id="nbtn" title="講者備忘（N）">備忘</button></div>
+
+<script>
+const slides=[...document.querySelectorAll('.slide')], stage=document.getElementById('stage'), notes=document.getElementById('notes');
+let i=Math.max(0,Math.min(slides.length-1,(parseInt(location.hash.slice(1))||1)-1));
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(-50%,-50%) scale(${s})`}
+function show(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+  document.getElementById('count').textContent=`${i+1} / ${slides.length}`;history.replaceState(null,'','#'+(i+1));
+  notes.innerHTML=`<b>${i+1}. ${slides[i].dataset.title}</b><br>`+(slides[i].querySelector('aside.notes')?.innerHTML||'')}
+document.addEventListener('keydown',e=>{
+  if(['ArrowRight','PageDown',' '].includes(e.key)){e.preventDefault();show(i+1)}
+  else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();show(i-1)}
+  else if(e.key==='Home')show(0); else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='n'||e.key==='N')notes.classList.toggle('on')});
+document.getElementById('prev').onclick=()=>show(i-1);document.getElementById('next').onclick=()=>show(i+1);
+document.getElementById('nbtn').onclick=()=>notes.classList.toggle('on');;
+addEventListener('resize',fit);fit();show(i);
+</script>
+</body>
+</html>

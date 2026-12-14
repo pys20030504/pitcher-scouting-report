@@ -1,0 +1,17 @@
+# 樣本門檻：低於門檻的格子會標記「樣本不足」，結論文字不引用
+[thresholds]
+min_pitches = 20      # 使用比例、球速、轉速：該格球數
+min_swings = 25       # Whiff%：揮棒數
+min_two_strike = 20   # Put-away%：兩好球時該球種球數
+min_pa = 20           # xwOBA：打席數
+main_pitch_usage = 0.10  # 熱區圖、決勝球候選的最低使用率
+min_heatmap = 30      # 熱區圖：少於此球數改畫散點（點太少畫不出可靠的密度）
+
+[stats]
+ci_level = 0.95
+fdr = 0.10            # 跨季比較的 Benjamini–Hochberg 錯誤發現率
+pair_alpha = 0.05     # 決勝球第一名 vs 第二名的檢定水準
+
+[verify]
+usage_tol_pct = 1.0   # 與 Savant 的使用比例差容許（百分點）
+velo_tol_mph = 0.3    # 與 Savant 的平均球速差容許（mph）

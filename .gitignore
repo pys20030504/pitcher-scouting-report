@@ -1,0 +1,17 @@
+# Python 環境與快取
+.venv/
+__pycache__/
+.DS_Store
+
+# 逐球原始資料：MLB 資料限個人非商業研究，重跑 scout.py 會自動下載
+scouting/cache/
+
+# 與本作業無關的課程素材（書頁照片、先前的章節筆記）
+*.JPG
+第11章_報告逐字稿.*
+第11章_投影片大綱.md
+第11章_重點整理.md
+
+# 本機預覽設定
+.claude/launch.json
+.claude/settings.local.json

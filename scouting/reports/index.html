@@ -1,0 +1,32 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>投手球探報告</title>
+<meta name="claude:search" content="MLB 投手球探報告檢視器：從下拉選單切換投手，下方顯示 Statcast 逐球資料做成的四頁報告，含球種分布、配球熱區、決勝球、跨季比較與對戰建議，頁尾附指標定義表。類似棒球分析的 scouting report。">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f4,#141517);--card:light-dark(#fff,#1e1f22);--ink:light-dark(#191919,#ececec);--line:light-dark(#ddd,#3a3b3f);--accent:#ff4f00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:16px/1.55 -apple-system,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);background:var(--bg)}
+header{position:sticky;top:0;background:var(--card);border-bottom:3px solid var(--accent);padding:8px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:1}
+h1{font-size:20px;margin:0 8px 0 0} h2{font-size:18px}
+select,button,a.btn{font:inherit;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+iframe{display:block;width:100%;height:calc(100vh - 64px);border:0;background:#f4f4f4}
+section{max-width:960px;margin:24px auto;background:var(--card);padding:16px 24px;font-size:15px}
+table{border-collapse:collapse;width:100%} td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+code{background:var(--bg);padding:1px 4px;overflow-wrap:anywhere} .note{font-size:13px;opacity:.75}
+</style></head><body>
+<header><h1>投手球探報告</h1><label>投手 <select id="p"><option value="Paul_Skenes_2026.html" data-h="p694973-2026">Paul Skenes（2026）</option><option value="Tarik_Skubal_2026.html" data-h="p669373-2026">Tarik Skubal（2026）</option><option value="山本由伸_2026.html" data-h="p808967-2026">山本由伸（2026）</option><option value="鄧愷威_2026.html" data-h="p678906-2026">鄧愷威（2026）</option></select></label>
+<a class="btn" id="open" target="_blank" rel="noopener">單獨開啟／列印</a><button id="go">指標定義</button></header>
+<iframe id="f" title="球探報告"></iframe>
+<section id="defs"><h2>指標定義</h2><table><thead><tr><th>指標</th><th>定義</th><th>分母</th></tr></thead><tbody><tr><td>使用比例 Usage%</td><td>該球種球數 ÷ 總球數</td><td>總球數</td></tr><tr><td>平均球速 / 轉速</td><td>release_speed（mph）、release_spin_rate（rpm）平均</td><td>該球種</td></tr><tr><td>IVB / HB</td><td>垂直／水平位移 pfx_z、pfx_x × 12（吋），不含重力</td><td>該球種</td></tr><tr><td>揮棒 Swing</td><td>揮空、界外、擦棒、打進場、觸擊界外/失敗</td><td>—</td></tr><tr><td>揮空率 Whiff%</td><td>揮空（含擦棒被捕 foul_tip）÷ 揮棒</td><td>揮棒數</td></tr><tr><td>CSW%</td><td>（看到好球 + 揮空）÷ 總球數</td><td>總球數</td></tr><tr><td>Zone%</td><td>進 Statcast 好球帶 zone 1–9 ÷ 總球數</td><td>總球數</td></tr><tr><td>Chase%</td><td>帶外（zone 11–14）揮棒 ÷ 帶外球數</td><td>帶外球數</td></tr><tr><td>Put-away%</td><td>兩好球時投出並造成三振 ÷ 兩好球時該球種球數</td><td>兩好球球數</td></tr><tr><td>xwOBA</td><td>打席結束球：擊球用預期 wOBA，其餘（三振、保送、觸身）用實際 wOBA 權重</td><td>打席數</td></tr><tr><td>95% CI</td><td>Wilson score 區間；中括號內為下限–上限（%）</td><td>—</td></tr><tr><td>跨季檢定</td><td>比例：卡方/兩比例 z（期望值 <5 改 Fisher）；平均：Welch t；多重比較 BH 校正 q</td><td>—</td></tr><tr><td>† 樣本不足</td><td>球數 <20、揮棒 <25、兩好球 <20、打席 <20</td><td>—</td></tr><tr><td>熱區圖</td><td>少於 30 球改畫散點，不畫密度（不標 †）</td><td>—</td></tr></tbody></table>
+<h2>換一位投手</h2><p><code>python scout.py --pitcher "Tarik Skubal" --season 2026</code>，產生後這個選單會自動多一個選項。</p>
+<p class="note">資料：Baseball Savant / MLB Statcast，僅限個人、非商業研究使用。</p></section>
+<script>{
+const s=document.getElementById("p"),f=document.getElementById("f"),o=document.getElementById("open");
+const show=()=>{f.src=s.value;o.href=s.value;history.replaceState(null,"","#"+s.selectedOptions[0].dataset.h)};
+const pick=()=>{const m=[...s.options].find(x=>"#"+x.dataset.h===location.hash);if(m)s.value=m.value};
+pick();show();
+s.addEventListener("change",show);
+addEventListener("hashchange",()=>{pick();show()});
+document.getElementById("go").addEventListener("click",()=>document.getElementById("defs").scrollIntoView({behavior:"smooth"}));
+}</script></body></html>
