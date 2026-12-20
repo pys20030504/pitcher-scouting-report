@@ -2,6 +2,7 @@
 
 用 Baseball Savant 的 Statcast 逐球資料，一鍵產生 MLB 投手球探報告（2–4 頁 HTML／PDF）。
 規格在 `scouting/PRD.md`；一鍵換投手的完整步驟在 `.claude/skills/pitcher-scouting-report/SKILL.md`，照它做。
+斜線指令版 `.claude/commands/scout.md`（`/scout`）跑同一支程式，結果相同；改流程時兩份要一起改。
 
 ## 溝通
 - 一律用繁體中文回覆，盡量不夾英文；網址、指令、檔名維持原樣。

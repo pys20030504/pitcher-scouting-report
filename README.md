@@ -15,6 +15,7 @@
 | [`scouting/scout.py`](scouting/scout.py) | 主程式：pybaseball 擷取＋快取、交叉表、Wilson 信賴區間、跨季檢定＋BH 校正、出報告與網頁索引 |
 | [`scouting/verify/`](scouting/verify/) | 與 Baseball Savant 公開數值、球員頁的人工比對紀錄 |
 | [`.claude/skills/pitcher-scouting-report/`](.claude/skills/pitcher-scouting-report/SKILL.md) | Claude Code skill：用自然語言「幫我做 ○○○ 的球探報告」一鍵換投手重跑 |
+| [`.claude/commands/scout.md`](.claude/commands/scout.md) | 斜線指令版：在 Claude Code 輸入 `/scout Kai-Wei Teng 2026 2025 鄧愷威`，跑同一支程式，產出與 skill 相同的報告 |
 
 ## 自己重跑
 
