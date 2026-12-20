@@ -22,3 +22,8 @@ scouting/cache/
 
 # 斜線指令版只留本機
 .claude/commands/
+
+# 說明與規格檔只留本機
+CLAUDE.md
+scouting/PRD.md
+.claude/skills/

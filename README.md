@@ -11,10 +11,8 @@
 | --- | --- |
 | [`第11章_投手球探報告_簡報.pdf`](%E7%AC%AC11%E7%AB%A0_%E6%8A%95%E6%89%8B%E7%90%83%E6%8E%A2%E5%A0%B1%E5%91%8A_%E7%B0%A1%E5%A0%B1.pdf) | 簡報 PDF（14 頁），在 GitHub 上點開即可翻閱 |
 | [`scouting/reports/鄧愷威_2026.pdf`](scouting/reports/%E9%84%A7%E6%84%B7%E5%A8%81_2026.pdf) | 鄧愷威球探報告 PDF（4 頁），在 GitHub 上點開即可翻閱；其他投手的 PDF 在同一個資料夾 |
-| [`scouting/PRD.md`](scouting/PRD.md) | PRD 需求規格：目標、功能、指標定義、統計方法、驗收標準、風險 |
 | [`scouting/scout.py`](scouting/scout.py) | 主程式：pybaseball 擷取＋快取、交叉表、Wilson 信賴區間、跨季檢定＋BH 校正、出報告與網頁索引 |
 | [`scouting/verify/`](scouting/verify/) | 與 Baseball Savant 公開數值、球員頁的人工比對紀錄 |
-| [`.claude/skills/pitcher-scouting-report/`](.claude/skills/pitcher-scouting-report/SKILL.md) | Claude Code skill：用自然語言「幫我做 ○○○ 的球探報告」一鍵換投手重跑 |
 
 ## 自己重跑
 
