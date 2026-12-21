@@ -14,6 +14,7 @@
 | [`scouting/PRD.md`](scouting/PRD.md) | PRD 需求規格：目標、功能、指標定義、統計方法、驗收標準、風險 |
 | [`scouting/scout.py`](scouting/scout.py) | 主程式：pybaseball 擷取＋快取、交叉表、Wilson 信賴區間、跨季檢定＋BH 校正、出報告與網頁索引 |
 | [`scouting/verify/`](scouting/verify/) | 與 Baseball Savant 公開數值、球員頁的人工比對紀錄 |
+| [`.claude/skills/pitcher-scouting-report/`](.claude/skills/pitcher-scouting-report/SKILL.md) | Claude Code skill：用自然語言「幫我做 ○○○ 的球探報告」一鍵換投手重跑 |
 
 ## 自己重跑
 
