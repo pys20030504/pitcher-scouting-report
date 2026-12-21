@@ -24,5 +24,4 @@ scouting/cache/
 .claude/commands/
 
 # 說明與規格檔只留本機
-CLAUDE.md
 .claude/skills/
